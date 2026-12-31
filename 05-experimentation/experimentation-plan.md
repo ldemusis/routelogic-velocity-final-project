@@ -6,20 +6,20 @@
 
 ## Overview
 
-_A high-level validation strategy to test your hypothesis before full-scale development._
-
-_____
+Test Velocity with a small group of fleets before building further.
 
 ## What you're testing
 
 | Element | Detail |
 |---|---|
-| Hypothesis under test | _____ |
-| Experiment design (A/B, etc.) | _____ |
-| Primary metric | _____ |
-| Guardrail metric | _____ |
-| Decision rule (ship / kill / pivot) | _____ |
+| Hypothesis under test | Suggested re-routes cut median replanning time by 40% |
+| Experiment design (A/B, etc.) | 6-week pilot, 24 depots randomly split into Velocity and current product |
+| Primary metric | Median time from delay alert to new route sent (both groups get the alert) |
+| Guardrail metric | Driver hours limit breaches per 100 routes |
+| Decision rule (ship / kill / pivot) | Ship at 30% or better with no guardrail rise; pivot if 10–30%; kill below 10% or if breaches rise |
 
-## Findings & decision _(after running it)_
+The target is 40% and the ship bar is 30%, to allow for noise in a small pilot. Depots are randomized because dispatchers in one depot share habits. With only 24 depots, the result is directional.
 
-_____
+## Findings & decision
+
+Not run. This is a plan only.

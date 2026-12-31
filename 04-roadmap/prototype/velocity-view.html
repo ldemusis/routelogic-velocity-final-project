@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity prototype</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #1c2430; }
+  .alert { background: #fff4e5; border-left: 4px solid #d97706; padding: 12px; }
+  button { display: block; width: 100%; text-align: left; padding: 12px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { border: 2px solid #2563eb; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  #send { background: #2563eb; color: #fff; text-align: center; }
+</style>
+</head>
+<body>
+<h1>RouteLogic Velocity</h1>
+<p class="alert"><strong>Route 7 is running 25 minutes behind.</strong> 2 stops are at risk. Sample data.</p>
+<h2>Current order</h2>
+<p id="order">Bakery → Pharmacy → Clinic → Hardware store</p>
+<h2>Suggested options</h2>
+<div id="options"></div>
+<button id="send" disabled>Send to driver</button>
+<p id="status" role="status"></p>
+<script>
+const options = [
+  { name: "Clinic first", order: "Clinic → Bakery → Pharmacy → Hardware store", late: 0, finish: "5:10 pm" },
+  { name: "Pharmacy first", order: "Pharmacy → Clinic → Bakery → Hardware store", late: 1, finish: "4:55 pm" },
+  { name: "Add a detour", order: "Clinic → Pharmacy → Hardware store → Bakery", late: 1, finish: "6:20 pm", blocked: true },
+  { name: "Keep current route", order: "Bakery → Pharmacy → Clinic → Hardware store", late: 2, finish: "5:25 pm" }
+];
+const list = document.getElementById("options");
+const send = document.getElementById("send");
+const status = document.getElementById("status");
+let chosen = null;
+options.forEach(o => {
+  const b = document.createElement("button");
+  b.textContent = `${o.name}: ${o.late} late stop(s), driver finishes ${o.finish}` + (o.blocked ? " (blocked: over driver hours)" : "");
+  b.disabled = !!o.blocked;
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    chosen = o;
+    list.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    send.disabled = false;
+    status.textContent = "Preview: " + o.order;
+  };
+  list.appendChild(b);
+});
+send.onclick = () => {
+  document.getElementById("order").textContent = chosen.order;
+  status.textContent = "Route approved and sent (simulated).";
+  send.disabled = true;
+};
+</script>
+</body>
+</html>
