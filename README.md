@@ -6,6 +6,20 @@ RouteLogic is a fictional product. All research, quotes and figures in this repo
 
 ---
 
+## Repo owner
+
+Lisa DeMusis ([@ldemusis](https://github.com/ldemusis))
+
+## Disclaimer
+
+The project content in this repo is AI-generated, apart from the Product School course template and the individual reflections, which are lightly edited from my own notes. It was redacted with AI and reviewed by a human for the purposes of this product training.
+
+The real-world work behind the original project is kept private, to protect proprietary business information.
+
+This repo does not represent my skills, capabilities or career experience, and should not be considered a formal portfolio example.
+
+___
+
 ## Deliverables at a glance
 
 | # | Deliverable | Module | Status | File |
