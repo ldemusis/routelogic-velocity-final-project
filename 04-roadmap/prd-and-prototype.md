@@ -6,9 +6,16 @@
 
 ## Responses
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+- **The "Now" feature I'm scoping (name + one-line core description):** Velocity re-route: suggest a new stop order when a route falls behind.
+- **My finalized Must-Haves (after overriding the AI):** At-risk alert; up to 3 options; late stops and driver hours shown per option; dispatcher approval; keep current route as a choice.
+- **What I demoted from Must → Should/Won't, and why:** Customer messaging moved to Should, since recovery works without it. Fully automatic re-routing is Won't, since trust has to be earned first.
+- **One thing my PRD makes explicit that a vague brief would have missed:** An option that breaks a driver's hour limit is shown as blocked and cannot be chosen.
+- **Where the prototype revealed a gap in my PRD logic (what I updated):** The PRD had no case for when every option is worse than the current route. I added "keep current route".
+- **My shareable prototype URL:** [prototype/velocity-view.html](prototype/velocity-view.html)
+
+## Acceptance criteria
+
+1. An at-risk stop raises an alert with the route and minutes behind.
+2. Each option lists late stops and driver finish time.
+3. Nothing is sent to the driver until the dispatcher approves.
+4. If suggestions are unavailable, the current route stays unchanged.
